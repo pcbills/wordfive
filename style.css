@@ -209,6 +209,16 @@ body {
     background-color: #ea580c; /* Darker orange on hover */
 }
 
+#daily-puzzle-button.daily-active {
+    background-color: white;
+    color: #f97316;
+    border: 2px solid #f97316;
+}
+
+#daily-puzzle-button.daily-active:hover {
+    background-color: #fff7ed;
+}
+
 #daily-puzzle-button:disabled {
     background-color: #9ca3af; /* Gray when completed */
     cursor: not-allowed;
