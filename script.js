@@ -1983,6 +1983,9 @@ async function startDailyPuzzle() {
 
   // Save initial state
   saveDailyPuzzleState();
+
+  // Update button to show active state
+  updateDailyPuzzleButton();
 }
 
 // Update daily puzzle button based on completion status
@@ -1993,9 +1996,15 @@ function updateDailyPuzzleButton() {
   if (isDailyPuzzleCompletedToday()) {
     button.textContent = 'Daily Complete \u2713';
     button.disabled = true;
+    button.classList.remove('daily-active');
+  } else if (state.isDailyPuzzle) {
+    button.textContent = 'Solving daily...';
+    button.disabled = false;
+    button.classList.add('daily-active');
   } else {
     button.textContent = 'Daily Puzzle';
     button.disabled = false;
+    button.classList.remove('daily-active');
   }
 }
 
@@ -2003,6 +2012,7 @@ function updateDailyPuzzleButton() {
 function exitDailyPuzzleMode() {
   if (!state.isDailyPuzzle) return;
   state.isDailyPuzzle = false;
+  updateDailyPuzzleButton();
 }
 
 // Event Listeners
